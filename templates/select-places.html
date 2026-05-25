@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <title>Select Block</title>
+  <style>
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      background-color: #f4f4f8;
+      margin: 0;
+      padding: 2rem;
+      text-align: center;
+    }
+
+    h1 {
+      color: #333;
+    }
+
+    form {
+      background: white;
+      display: inline-block;
+      padding: 2rem;
+      border-radius: 12px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    }
+
+    select, button {
+      font-size: 1rem;
+      padding: 0.5rem 1rem;
+      margin-top: 1rem;
+      margin-bottom: 1rem;
+      border: 1px solid #ccc;
+      border-radius: 6px;
+    }
+
+    button {
+      background-color: #4f46e5;
+      color: white;
+      cursor: pointer;
+      border: none;
+    }
+
+    button:hover {
+      background-color: #4338ca;
+    }
+
+    .block-info {
+      margin-top: 1.5rem;
+      font-size: 0.95rem;
+      color: #555;
+    }
+
+    .flash-message {
+      color: red;
+      margin-bottom: 1rem;
+    }
+  </style>
+</head>
+
+<body>
+  <h1>Select a Block to Book</h1>
+
+  {% with messages = get_flashed_messages() %}
+    {% if messages %}
+      <div class="flash-message">
+        {% for message in messages %}
+          {{ message }}
+        {% endfor %}
+      </div>
+    {% endif %}
+  {% endwith %}
+
+  <form method="POST" action="/book-place">
+    <label for="block">Choose Block:</label>
+    <br>
+    <select name="block" id="block" required onchange="updateInfo()">
+      <option value="">-- Select --</option>
+      <option value="A Block">A Block</option>
+      <option value="B Block">B Block</option>
+      <option value="C Block">C Block</option>
+      <option value="D Block">D Block</option>
+      <option value="Central Block">Central Block</option>
+      <option value="New Main Block">New Main Block</option>
+    </select>
+    <br>
+    <button type="submit">Book My Place</button>
+  </form>
+  <div class="block-info" id="info"></div>
+<script>
+  function updateInfo() {
+    const info = {
+      "A Block": "Includes classrooms and Lab A1",
+      "B Block": "Includes classrooms and Library B",
+      "C Block": "Has Room C301 (Classroom)",
+      "D Block": "Has Lab D1",
+      "Central Block": "Reading Room (Library) available",
+      "New Main Block": "Spacious Room N1 (Classroom)"
+    };
+    const selected = document.getElementById('block').value;
+    const display = document.getElementById('info');
+    display.textContent = info[selected] || '';
+  }
+
+  </script>
+</body>
+
+</html>

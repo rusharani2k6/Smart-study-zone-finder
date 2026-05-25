@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <title>View All Study Spaces</title>
+  <style>
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      background-color: #f8fafc;
+      padding: 2rem;
+    }
+
+    h1 {
+      text-align: center;
+      color: #1e3a8a;
+    }
+
+    .block {
+      margin-top: 2rem;
+      padding: 1rem;
+      border-radius: 10px;
+      background: #eef2ff;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.05);
+    }
+
+    .block h2 {
+      color: #374151;
+      margin-bottom: 0.5rem;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 1rem;
+    }
+
+    th, td {
+      padding: 0.75rem;
+      text-align: left;
+      border-bottom: 1px solid #ccc;
+    }
+
+    th {
+      background-color: #c7d2fe;
+      color: #111827;
+    }
+  </style>
+</head>
+
+<body>
+  <h1>Available Study Spaces</h1>
+
+  {% set blocks = ['A Block', 'B Block', 'C Block', 'D Block', 'Central Block', 'New Main Block'] %}
+
+  {% for block in blocks %}
+    <div class="block">
+      <h2>{{ block }}</h2>
+      <table>
+        <thead>
+          <tr>
+            <th>Floor</th>
+            <th>Room Name</th>
+            <th>Type</th>
+            <th>Capacity</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for floor in range(1, 5) %} {# 4 floors #}
+            {% for i in range(1, 5) %} {# 4 rooms per floor #}
+              <tr>
+                <td>Floor {{ floor }}</td>
+                <td>Room {{ block[0] }}{{ floor }}0{{ i }}</td>
+                <td>Classroom</td>
+                <td>30</td>
+              </tr>
+            {% endfor %}
+            {% for j in range(1, 3) %} {# 2 labs per floor #}
+              <tr>
+                <td>Floor {{ floor }}</td>
+                <td>Lab {{ block[0] }}{{ floor }}L{{ j }}</td>
+                <td>Lab</td>
+                <td>25</td>
+              </tr>
+            {% endfor %}
+          {% endfor %}
+
+          {% if block == 'Central Block' %}
+            <tr>
+              <td>Ground</td>
+              <td>Central Library</td>
+              <td>Library</td>
+              <td>50</td>
+            </tr>
+            <tr>
+              <td>Ground</td>
+              <td>Management Dept</td>
+              <td>Department</td>
+              <td>30</td>
+            </tr>
+          {% endif %}
+
+        </tbody>
+      </table>
+    </div>
+  {% endfor %}
+
+</body>
+
+</html>

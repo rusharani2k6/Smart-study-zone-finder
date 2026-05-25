@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Booking Confirmed</title>
+  <style>
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      background-color: #f0f4f8;
+      text-align: center;
+      padding: 3rem;
+    }
+
+    .confirmation-box {
+      background-color: #fff;
+      border-radius: 12px;
+      padding: 2rem;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+      display: inline-block;
+    }
+
+    h1 {
+      color: #4caf50;
+    }
+
+    p {
+      font-size: 1.2rem;
+      color: #333;
+    }
+
+    .button {
+      margin-top: 1.5rem;
+      display: inline-block;
+      background-color: #4f46e5;
+      color: white;
+      padding: 0.7rem 1.5rem;
+      border: none;
+      border-radius: 6px;
+      text-decoration: none;
+      font-size: 1rem;
+    }
+
+    .button:hover {
+      background-color: #4338ca;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="confirmation-box">
+    <h1>Booking Confirmed ✅</h1>
+    <p><strong>Block:</strong> {{ block }}</p>
+    <p><strong>Room:</strong> {{ room }}</p>
+    <p><strong>Duration:</strong> {{ duration }}</p>
+
+    <a href="/student-dashboard" class="button">Back to Dashboard</a>
+  </div>
+
+</body>
+</html>

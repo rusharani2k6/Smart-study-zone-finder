@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Available Rooms - {{ block }}</title>
+  <style>
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      background-color: #f9fafb;
+      padding: 2rem;
+      text-align: center;
+    }
+
+    h1 {
+      color: #333;
+    }
+
+    .room-list {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      margin-top: 2rem;
+    }
+
+    .room-card {
+      background: #fff;
+      border: 1px solid #ddd;
+      border-radius: 10px;
+      padding: 1rem;
+      margin: 1rem;
+      width: 250px;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.08);
+    }
+
+    .room-card h3 {
+      margin-top: 0;
+      color: #4f46e5;
+    }
+
+    .room-card p {
+      margin: 0.5rem 0;
+    }
+
+    form {
+      margin-top: 1rem;
+    }
+
+    select, button {
+      padding: 0.5rem;
+      font-size: 1rem;
+      border-radius: 6px;
+      border: 1px solid #ccc;
+    }
+
+    button {
+      background-color: #4f46e5;
+      color: white;
+      border: none;
+      cursor: pointer;
+      margin-top: 0.5rem;
+    }
+
+    button:hover {
+      background-color: #4338ca;
+    }
+
+    .alert {
+      background-color: #d1fae5;
+      color: #065f46;
+      padding: 1rem;
+      border-radius: 8px;
+      margin-bottom: 1rem;
+      display: inline-block;
+    }
+  </style>
+</head>
+<body>
+
+  <h1>Available Rooms in {{ block }}</h1>
+
+  {% with messages = get_flashed_messages() %}
+    {% if 'success' in messages %}
+      <div class="alert" id="alertBox">Successfully Booked!</div>
+      <script>
+        // Auto-hide after 3 seconds
+        setTimeout(() => {
+          const alertBox = document.getElementById('alertBox');
+          if (alertBox) {
+            alertBox.style.display = 'none';
+          }
+        }, 3000);
+      </script>
+    {% endif %}
+  {% endwith %}
+
+  <div class="room-list">
+    {% for room in rooms %}
+      <div class="room-card">
+        <h3>{{ room.name }}</h3>
+        <p>Type: {{ room.type }}</p>
+        <p>Capacity: {{ room.capacity }}</p>
+
+        <form method="POST" action="/confirm-booking">
+          <input type="hidden" name="block" value="{{ block }}">
+          <input type="hidden" name="room" value="{{ room.name }}">
+          <label for="duration">Select Duration:</label>
+          <select name="duration" required>
+            <option value="1 hour">1 hour</option>
+            <option value="2 hours">2 hours</option>
+            <option value="3 hours">3 hours</option>
+          </select>
+          <br>
+          <button type="submit">Book Now</button>
+        </form>
+      </div>
+    {% endfor %}
+  </div>
+
+</body>
+</html>

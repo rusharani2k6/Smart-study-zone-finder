@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Admin Dashboard</title>
+  <style>
+    body {
+      background-image: url('/static/vvit_campus.jpg'); /* Ensure this image exists */
+      background-size: cover;
+      background-position: center;
+      background-repeat: no-repeat;
+      margin: 0;
+      font-family: Arial, sans-serif;
+    }
+    .overlay {
+      background-color: rgba(255, 255, 255, 0.85);
+      backdrop-filter: contrast(500%);
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+    .dashboard {
+      text-align: center;
+      padding: 40px;
+      border-radius: 12px;
+      box-shadow: 0 0 10px rgba(0,0,0,0.2);
+      background: pink;
+    }
+    h2 {
+      margin-bottom: 20px;
+    }
+    .dashboard a,
+    .dashboard button {
+      display: inline-block;
+      margin: 10px;
+      padding: 12px 24px;
+      font-size: 16px;
+      text-decoration: none;
+      background-color: #007BFF;
+      color: white;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+    }
+    .dashboard a:hover,
+    .dashboard button:hover {
+      background-color: #0056b3;
+    }
+  </style>
+</head>
+<body>
+  <div class="overlay">
+    <div class="dashboard">
+      <h2>Welcome Admin {{ user }}!</h2>
+      <p>This is the Admin Dashboard.</p>
+      <a href="/logout">Logout</a>
+      <br><br>
+      <button onclick="location.href='/admin-usage-reports'">View Study Zone Usage Reports</button>
+      <button onclick="location.href='/admin/manage_zones'">Manage Study Zones</button>
+    </div>
+  </div>
+</body>
+</html>

@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Smart Study Zone Dashboard</title>
+  <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
+</head>
+<body class="bg-gradient-to-br from-blue-100 via-yellow-100 to-purple-100 min-h-screen flex flex-col items-center justify-center font-sans">
+
+  <!-- Header -->
+  <header class="w-full bg-blue-700 text-white text-center py-4 relative">
+    <h1 class="text-2xl font-bold">Smart Study Zone Dashboard</h1>
+    <a href="/logout" class="absolute top-4 right-6 bg-white text-blue-700 px-4 py-1 rounded-full font-medium hover:bg-blue-100">Logout</a>
+  </header>
+
+  <!-- Dashboard Content -->
+  <main class="grid grid-cols-1 sm:grid-cols-2 gap-6 p-8 max-w-4xl w-full">
+    <!-- View All Places -->
+    <a href="/view-options.html" class="bg-white rounded-2xl shadow-xl p-6 text-center hover:shadow-2xl transition transform hover:-translate-y-1">
+      <div class="text-5xl mb-4">📋</div>
+      <h2 class="text-xl font-semibold text-blue-700">View All Places</h2>
+      <p class="text-gray-600 mt-2">See all available and booked study spaces.</p>
+    </a>
+
+    <!-- Select Place -->
+    <a href="/select-place.html" class="bg-white rounded-2xl shadow-xl p-6 text-center hover:shadow-2xl transition transform hover:-translate-y-1">
+      <div class="text-5xl mb-4">🪑</div>
+      <h2 class="text-xl font-semibold text-blue-700">Select Place</h2>
+      <p class="text-gray-600 mt-2">Choose and book your preferred study spot.</p>
+    </a>
+
+    <!-- Home -->
+    <a href="/" class="bg-white rounded-2xl shadow-xl p-6 text-center hover:shadow-2xl transition transform hover:-translate-y-1">
+      <div class="text-5xl mb-4">🏠</div>
+      <h2 class="text-xl font-semibold text-blue-700">Home</h2>
+      <p class="text-gray-600 mt-2">Return to the main landing page.</p>
+    </a>
+
+    <!-- Login (optional if already logged in) -->
+    <a href="/login-student.html" class="bg-white rounded-2xl shadow-xl p-6 text-center hover:shadow-2xl transition transform hover:-translate-y-1">
+      <div class="text-5xl mb-4">🔑</div>
+      <h2 class="text-xl font-semibold text-blue-700">Login</h2>
+      <p class="text-gray-600 mt-2">Go to the login page.</p>
+    </a>
+  </main>
+
+  <!-- Footer -->
+  <footer class="text-center text-sm text-gray-600 mt-8 mb-4">
+    © 2025 Smart Study Zone Finder
+  </footer>
+
+</body>
+</html>
+
+
